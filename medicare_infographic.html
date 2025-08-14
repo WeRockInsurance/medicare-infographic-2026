@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Guide to Medicare Changes in 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F0F0;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        .icon-bg {
+            background-color: #E6F5FD;
+            color: #009FFD;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .flow-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 1.25rem;
+            top: 3rem;
+            bottom: 0;
+            width: 2px;
+            background-color: #009FFD;
+            opacity: 0.5;
+        }
+
+        .flow-number {
+            min-width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            background-color: #009FFD;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-right: 1rem;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-20">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-center text-[#004AAD]">Your Guide to Medicare Changes in 2026
+            </h1>
+            <p class="text-center text-gray-600 mt-1">An educational overview to help you make informed decisions.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="drug-costs" class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 text-[#004AAD]">Big Savings on Your Prescription
+                Drugs</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div class="card lg:col-span-1">
+                    <h3 class="text-xl font-bold text-center mb-4 text-[#004AAD]">The $2,100 Drug Cost Cap</h3>
+                    <p class="text-center text-5xl font-bold text-[#009FFD] my-4">$2,100</p>
+                    <p class="text-gray-600 text-center mb-4">This is the most you'll pay out-of-pocket for covered Part
+                        D drugs in a year. After you reach this cap, your plan pays 100%.</p>
+                    <div class="chart-container">
+                        <canvas id="drugCostChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4"><b>Keep in mind:</b> The cap applies after you've met your
+                        plan's deductible. It provides great peace of mind but isn't a "free pass" from the start.</p>
+                </div>
+
+                <div class="card lg:col-span-1">
+                    <h3 class="text-xl font-bold text-center mb-4 text-[#004AAD]">The "Payment Smoothing" Program</h3>
+                    <p class="text-gray-600 mb-6">Instead of facing large drug bills at once, you can opt-in to spread
+                        your costs into predictable monthly payments.</p>
+                    <div class="flow-step">
+                        <div class="flow-number">1</div>
+                        <p class="text-gray-700">You get your prescription at the pharmacy and pay **$0** at the
+                            counter.</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-number">2</div>
+                        <p class="text-gray-700">Your plan pays the pharmacy for your share of the cost.</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-number">3</div>
+                        <p class="text-gray-700">Your plan sends you a monthly bill for a smaller, manageable amount.
+                        </p>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4"><b>Keep in mind:</b> This helps with budgeting, but you still
+                        owe the full amount. Missing payments can get you removed from the program.</p>
+                </div>
+
+                <div class="card lg:col-span-1">
+                    <h3 class="text-xl font-bold text-center mb-4 text-[#004AAD]">Cheaper Insulin & Vaccines</h3>
+                    <div class="text-center my-8">
+                        <span class="text-6xl">💉</span>
+                        <p class="text-4xl font-bold text-[#009FFD] mt-2">$35</p>
+                        <p class="text-gray-600">Is the most you'll pay for a one-month supply of each covered insulin
+                            product.</p>
+                    </div>
+                    <div class="text-center my-8">
+                        <span class="text-6xl">🛡️</span>
+                        <p class="text-4xl font-bold text-[#009FFD] mt-2">$0</p>
+                        <p class="text-gray-600">Is your cost for most adult vaccines recommended by the CDC.</p>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4"><b>Keep in mind:</b> Always confirm your specific vaccine is
+                        on the no-cost list and check how your plan covers different types of insulin.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="extra-benefits" class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 text-[#004AAD]">Understanding Your Extra Benefits
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4 text-[#004AAD]">Special Benefits for the Chronically Ill (SSBCI)
+                    </h3>
+                    <p class="text-gray-600 mb-4">These are powerful extra benefits for members with specific, serious
+                        health conditions. They can include things like healthy food cards, utility assistance, or pest
+                        control.</p>
+                    <p class="font-semibold text-red-600 mb-4">Eligibility is strict:</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>You must have one of the 15 specific chronic conditions listed by CMS.</li>
+                        <li>Your condition must be life-threatening or substantially disabling.</li>
+                        <li>You must be at high risk of hospitalization and need intensive care coordination.</li>
+                    </ul>
+                    <p class="text-sm text-gray-500 mt-4"><b>Key takeaway:</b> These are not for everyone. Having a
+                        social need like needing help with groceries is not enough on its own to qualify.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4 text-[#004AAD]">"Regular" Plan Supplemental Benefits</h3>
+                    <p class="text-gray-600 mb-4">Your everyday Medicare Advantage plan can still offer other popular
+                        extra benefits to all their members, not just those on the chronic illness list. These can still
+                        help you manage your health.</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><span class="icon-bg rounded-full p-2 mr-3 text-xl">🏋️</span> Gym
+                            Memberships & Fitness Programs</li>
+                        <li class="flex items-center"><span class="icon-bg rounded-full p-2 mr-3 text-xl">🦷</span>
+                            Dental, Vision, and Hearing Coverage</li>
+                        <li class="flex items-center"><span class="icon-bg rounded-full p-2 mr-3 text-xl">🛒</span>
+                            Over-the-Counter (OTC) Allowances</li>
+                    </ul>
+                    <p class="text-sm text-gray-500 mt-4"><b>Key takeaway:</b> These benefits vary widely between plans
+                        and can change every year. This is a major reason to review your plan annually!</p>
+                </div>
+                <div class="card md:col-span-2">
+                    <h3 class="text-xl font-bold mb-4 text-center text-[#004AAD]">CMS's 15 Qualifying Conditions for
+                        SSBCI</h3>
+                    <p class="text-gray-600 text-center mb-6">To be eligible for SSBCI, a member must have at least one
+                        of these medically complex conditions.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-gray-700">
+                        <ul class="space-y-2">
+                            <li>✔️ Chronic Alcohol/Drug Dependence</li>
+                            <li>✔️ Autoimmune Disorders</li>
+                            <li>✔️ Cancer</li>
+                            <li>✔️ Cardiovascular Disorders</li>
+                            <li>✔️ Chronic Heart Failure</li>
+                        </ul>
+                        <ul class="space-y-2">
+                            <li>✔️ Chronic Lung Disorders</li>
+                            <li>✔️ Chronic/Disabling Mental Health Conditions</li>
+                            <li>✔️ Dementia</li>
+                            <li>✔️ Diabetes Mellitus</li>
+                            <li>✔️ End-Stage Liver Disease</li>
+                        </ul>
+                        <ul class="space-y-2">
+                            <li>✔️ End-Stage Renal Disease (ESRD)</li>
+                            <li>✔️ HIV/AIDS</li>
+                            <li>✔️ Neurologic Disorders</li>
+                            <li>✔️ Severe Hematologic Disorders</li>
+                            <li>✔️ Stroke</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dually-eligible" class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 text-[#004AAD]">Updates for Dually Eligible
+                Members</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">If you qualify for both Medicare and Medicaid,
+                these changes are designed to make your experience simpler and more coordinated.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card flex flex-col items-center justify-center">
+                    <h3 class="text-xl font-bold mb-4 text-[#004AAD]">One Card for Everything</h3>
+                    <div class="bg-gray-100 p-6 rounded-lg border-2 border-dashed border-gray-300">
+                        <div
+                            class="w-64 h-36 bg-gradient-to-br from-[#004AAD] to-[#009FFD] rounded-xl shadow-lg p-4 text-white flex flex-col justify-between">
+                            <div>
+                                <p class="text-xs font-bold">INTEGRATED HEALTH PLAN</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-semibold">Your Name Here</p>
+                                <p class="text-xs">Medicare & Medicaid ID</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mt-4 text-center">Many dually eligible members in certain plans (D-SNPs)
+                        will get a single ID card for both Medicare and Medicaid benefits. No more juggling two cards!
+                    </p>
+                </div>
+                <div class="card flex flex-col items-center justify-center">
+                    <h3 class="text-xl font-bold mb-4 text-[#004AAD]">One Health Assessment</h3>
+                    <div class="text-5xl text-[#2AB7CA] mb-4">📋</div>
+                    <p class="text-gray-600 text-center">Your Medicare plan will now do one health assessment that
+                        covers both your Medicare and Medicaid health needs, preventing duplicate forms and questions.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="what-to-watch" class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 text-[#004AAD]">What to Watch Out For in 2026
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4 text-[#004AAD]">Projected Part B Premium Increase</h3>
+                    <p class="text-gray-600 mb-4">The monthly premium for Medicare Part B (which covers doctors and
+                        outpatient care) is expected to rise in 2026. This cost is separate from your private plan's
+                        premium.</p>
+                    <div class="chart-container">
+                        <canvas id="partBChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4"><b>Note:</b> The final amount will be announced in the fall,
+                        but it's important to budget for a potential increase.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4 text-[#004AAD]">Annual Plan Changes are Still a Thing!</h3>
+                    <p class="text-gray-600 mb-4">Even with all these positive updates, remember that private Medicare
+                        Advantage and Part D plans can change their costs and benefits every year. Don't get caught by
+                        surprise!</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-[#2AB7CA] font-bold mr-2">→</span> Monthly
+                            premiums can go up or down.</li>
+                        <li class="flex items-start"><span class="text-[#2AB7CA] font-bold mr-2">→</span> Copays and
+                            deductibles for medical services can change.</li>
+                        <li class="flex items-start"><span class="text-[#2AB7CA] font-bold mr-2">→</span> Doctor and
+                            hospital networks can be adjusted.</li>
+                        <li class="flex items-start"><span class="text-[#2AB7CA] font-bold mr-2">→</span> Prescription
+                            drug lists (formularies) are updated annually.</li>
+                        <li class="flex items-start"><span class="text-[#2AB7CA] font-bold mr-2">→</span> Extra benefits
+                            like dental or vision can be added, removed, or changed.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="plan-review" class="bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2 text-[#004AAD]">Why You NEED an Annual Plan
+                Review</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">Your health, your needs, and your plan can all
+                change. A yearly review is the single best way to ensure you have the right coverage at the best cost.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-[#009FFD]">
+                    <h4 class="font-bold text-lg text-[#004AAD]">✅ Save Money</h4>
+                    <p class="text-gray-600">Find a plan with lower premiums or copays that fits your budget.</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-[#009FFD]">
+                    <h4 class="font-bold text-lg text-[#004AAD]">✅ Keep Your Doctors</h4>
+                    <p class="text-gray-600">Ensure your trusted doctors and hospitals are still in-network.</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-[#009FFD]">
+                    <h4 class="font-bold text-lg text-[#004AAD]">✅ Cover Your Meds</h4>
+                    <p class="text-gray-600">Confirm all your prescriptions are on the new drug list at a low cost.</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-[#009FFD]">
+                    <h4 class="font-bold text-lg text-[#004AAD]">✅ Get Better Benefits</h4>
+                    <p class="text-gray-600">You might find a plan with new or improved dental, vision, or fitness
+                        benefits.</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-[#009FFD]">
+                    <h4 class="font-bold text-lg text-[#004AAD]">✅ Match Your Health</h4>
+                    <p class="text-gray-600">As your health needs change, your plan should change with you.</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-[#009FFD]">
+                    <h4 class="font-bold text-lg text-[#004AAD]">✅ Avoid Surprises</h4>
+                    <p class="text-gray-600">Don't wait until you need care to find out your plan has changed.</p>
+                </div>
+            </div>
+            <div class="text-center mt-8">
+                <p class="font-semibold text-lg">The Annual Enrollment Period is October 15 - December 7. Get ready!</p>
+                <a href="https://calendly.com/the_rock_insurance_peace_of_mind/medicare-annual-enrollment-period-2025-benefits-clone"
+                    target="_blank"
+                    class="mt-4 inline-block bg-[#004AAD] text-white font-bold py-3 px-8 rounded-lg hover:bg-[#003B8A] transition-colors">Schedule
+                    Your Free Plan Review with Me!</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-4 mt-8">
+        <p class="text-sm text-gray-500">This is an educational resource. For personal advice, consult a licensed
+            insurance agent or contact Medicare directly.</p>
+    </footer>
+
+    <script>
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        function initDrugCostChart() {
+            const ctx = document.getElementById('drugCostChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Your Max Out-of-Pocket', 'Plan Pays the Rest'],
+                    datasets: [{
+                        label: 'Drug Cost Share',
+                        data: [2100, 7900], 
+                        backgroundColor: ['#009FFD', '#2AB7CA'],
+                        borderColor: ['#FFFFFF'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    ...chartOptions,
+                    cutout: '70%',
+                     plugins: {
+                        ...chartOptions.plugins,
+                        tooltip: {
+                            ...chartOptions.plugins.tooltip,
+                            callbacks: {
+                                ...chartOptions.plugins.tooltip.callbacks,
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initPartBChart() {
+            const ctx = document.getElementById('partBChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2025', '2026 (Projected)'],
+                    datasets: [{
+                        label: 'Standard Part B Premium',
+                        data: [185.00, 206.50], 
+                        fill: false,
+                        borderColor: '#004AAD',
+                        tension: 0.1,
+                        pointBackgroundColor: '#004AAD',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                     ...chartOptions,
+                     scales: {
+                        y: {
+                            beginAtZero: false,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initDrugCostChart();
+            initPartBChart();
+        });
+    </script>
+
+</body>
+
+</html>
